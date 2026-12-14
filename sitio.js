@@ -56,3 +56,14 @@ const FECHAS = [
     caja.insertBefore(img, caja.firstChild);
   }
 })();
+
+// Para quien abre la consola.
+console.log(
+  '%cTHEO Y SIMÓN%c\n\nSi estás leyendo esto, sos de los nuestros.\n\n' +
+  '▶ Escuchá:  https://open.spotify.com/artist/2Ab0XAShZJTAEQoJFq0nRM\n' +
+  '▶ Mirá:     https://www.youtube.com/watch?v=lta22JNHBfY\n' +
+  '▶ Seguinos: https://www.instagram.com/theo__simon\n\n' +
+  'El código está en https://github.com/panflito/theoysimon',
+  'font: 700 28px "Space Mono", monospace; color: #fff; background: #000; padding: 8px 14px; border: 2px solid #fff; border-radius: 10px',
+  'font: 13px "Space Mono", monospace; color: inherit'
+);
