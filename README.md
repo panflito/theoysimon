@@ -18,4 +18,4 @@
   Y abrí la consola en <a href="https://theoysimon.com">theoysimon.com</a>.
 </p>
 
-<p align="center">TyS ✌</p>
+<p align="center">TyS</p>
