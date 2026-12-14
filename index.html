@@ -1,48 +1,47 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="banda de rock desde 2024">
-  <link rel="stylesheet" type="text/css" href="styles.css">
-  <title>T__S</title>
-  <link rel="icon" type="image/x-icon" href="media/zombi.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Monofett&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T__S</title>
+<meta name="description" content="Theo y Simón: fechas, música y redes.">
+<meta property="og:title" content="Theo y Simón">
+<meta property="og:description" content="Fechas, música y redes.">
+<meta property="og:image" content="https://theoysimon.com/media/logo.png">
+<meta property="og:url" content="https://theoysimon.com/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="media/yinyang-32.png">
+<link rel="icon" type="image/png" sizes="180x180" href="media/yinyang-180.png">
+<link rel="apple-touch-icon" href="media/yinyang-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
- 
-  <video class="background-video" autoplay muted loop playsinline>
-    <source src="media/qbtv.MP4" type="video/mp4">
-    Tu navegador no soporta videos HTML5.
-  </video>
-  
-  <div class="datos">
-    <h1>THEO Y SIMÓN</h1>
-    <div class="button-container">
-      <button class="music-btn" data-url="https://open.spotify.com/intl-es/track/4B8VYbvESd5U8jUrPTHWxh?si=aefecb37891f4182">AQPS</button>
-      <button class="music-btn" data-url="https://open.spotify.com/intl-es/track/2YpGNSvoxXlCqUAh6uGomm?si=042a49f734484209">QBTV</button>
-      <button class="music-btn" data-url="https://open.spotify.com/intl-es/track/3kknmz9u9D1opRkesLd9aV?si=1c071b6ab2904b72">CABEZA</button>
-      <button class="music-btn" data-url="https://open.spotify.com/intl-es/album/6tUJ0L8MRXBc9vaWpFll77?si=YGzoUmDRTna7qmr6O2LKkQ">DISCOCIUDAD</button>
-      <br>
+<main class="pantalla">
+  <div class="fondo" aria-hidden="true"><div class="pajaro"></div></div>
+  <div class="contenido">
+    <h1><img id="logo" src="media/logo.png" alt="Theo y Simón" width="1200" height="214"></h1>
 
-      <button class="notes-btn">NOTAS</button>
-      <div class="notes-dropdown">
-        <button class="note-btn" data-url="https://indiehoy.com/descubrir/theo-y-simon-el-duo-acustico-que-revitaliza-la-tradicion-cancionera-argentina/">IndiHoy el soco</button>
-        <button class="note-btn" data-url="https://www.billboard.ar/recomendados/llego-abril-cuatro-artistas-con-nueva-musica-para-descubrir-el-cuarto-mes-del-ano/">Billboard besos</button>
-      </div>
-      <br>
-      
-      <button class="social-btn" data-url="https://www.instagram.com/theo__simon">ig</button>
-      <button class="social-btn" data-url="https://www.tiktok.com/@theoysimon?is_from_webapp=1&sender_device=pc">tiktok</button>
-      <button class="social-btn" data-url="https://www.youtube.com/@theoysimon7844">youtube</button>
+    <section class="fechas" aria-labelledby="t-fechas">
+      <h2 id="t-fechas">Fechas</h2>
+      <div id="lista-fechas"><p class="vacio">Sin fechas próximas</p></div>
+    </section>
+
+    <nav class="musica" aria-label="Escuchá">
+      <a class="btn" href="https://open.spotify.com/artist/2Ab0XAShZJTAEQoJFq0nRM" target="_blank" rel="noopener">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c3.5-1 7.5-.6 10.5 1"/><path d="M7.6 12.7c2.9-.8 6-.4 8.6 1"/><path d="M8.2 15.7c2.3-.6 4.6-.3 6.6.8"/></svg>Spotify</a>
+      <a class="btn" href="https://music.apple.com/ar/artist/theo-y-sim%C3%B3n/1538835106" target="_blank" rel="noopener">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Apple Music</a>
+    </nav>
+
+    <div class="redes">
+      <a class="ico" href="https://www.instagram.com/theo__simon" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg></a>
+      <a class="ico" href="https://www.youtube.com/@theoYsimon" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></a>
     </div>
   </div>
-  <br>
-  <br>
-  <script src="script.js"></script>
-  
+</main>
+<script src="sitio.js"></script>
 </body>
 </html>
