@@ -32,13 +32,18 @@ const FECHAS = [
   const cruce = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
   const r = (a, b) => a + Math.random() * (b - a);
   const puestos = [];
-  const meta = Math.min(30, Math.round(W * H / 24000));   // ~14 en un celular, hasta 30 en compu
-  for (let i = 0, k = Math.floor(r(0, P.length)); i < 600 && puestos.length < meta; i++) {
+  const meta = Math.min(24, Math.round(W * H / 30000));   // ~11 en un celular, hasta 24 en compu
+  // Grupitos: los personajes se juntan alrededor de unos pocos centros al azar y quedan huecos (aire) entre grupos.
+  const grupos = Array.from({ length: Math.max(3, Math.round(meta / 3.5)) }, () => ({ x: r(0, W), y: r(0, H) }));
+  const cerca = (g, d) => g + (Math.random() + Math.random() + Math.random() - 1.5) * d;
+  for (let i = 0, k = Math.floor(r(0, P.length)); i < 900 && puestos.length < meta; i++) {
     const [n, asp, alto] = P[k % P.length];
     const h = alto * r(.9, 1.1), w = h * asp;
-    const c = { x: r(-w * .3, W - w * .7), y: r(-h * .2, H - h * .6), w, h };
+    const g = grupos[i % grupos.length];
+    const c = { x: cerca(g.x, 220) - w / 2, y: cerca(g.y, 220) - h / 2, w, h };
+    if (c.x < -w * .3 || c.x > W - w * .7 || c.y < -h * .2 || c.y > H - h * .6) continue;
     if (cruce(c, prohibido) > 0 || tapado(c)) continue;
-    if (puestos.some(p => cruce(c, p) > .08 * Math.min(c.w * c.h, p.w * p.h))) continue;
+    if (puestos.some(p => cruce(c, p) > .22 * Math.min(c.w * c.h, p.w * p.h))) continue;
     puestos.push(c); k++;
     const img = new Image();
     img.src = `media/${n}.png`; img.alt = '';
