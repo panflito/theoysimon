@@ -7,14 +7,14 @@ a{color:#fff;text-decoration:none}
 @keyframes flota{0%,100%{translate:0 0}50%{translate:3px -6px}}
 .pajaro{position:absolute;z-index:1;width:30px;height:43px;background:#FF5A3C;-webkit-mask:url(media/pajarito.png) center/contain no-repeat;mask:url(media/pajarito.png) center/contain no-repeat;animation:salta 10s ease-in-out infinite}
 @keyframes salta{
-0%,21%{left:16px;top:3%;opacity:1;transform:rotate(-8deg)}
+0%,21%{left:16px;top:6px;opacity:1;transform:rotate(-8deg)}
 23%,24%{opacity:0}
-26%,46%{left:calc(100% - 50px);top:11%;opacity:1;transform:rotate(10deg)}
+26%,46%{left:calc(100% - 50px);top:6px;opacity:1;transform:rotate(10deg)}
 48%,49%{opacity:0}
 51%,71%{left:22px;top:88%;opacity:1;transform:rotate(4deg)}
 73%,74%{opacity:0}
 76%,96%{left:calc(100% - 54px);top:92%;opacity:1;transform:rotate(-12deg)}
-98%,100%{left:16px;top:3%;opacity:0}}
+98%,100%{left:16px;top:6px;opacity:0}}
 .contenido{position:relative;min-height:100svh;max-width:440px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:48px 24px}
 h1{margin:0;width:300px;max-width:80%}
 h1 img{width:100%;height:auto;display:block}
@@ -38,3 +38,24 @@ h1 img{width:100%;height:auto;display:block}
 .ico:hover{background:#fff;color:#000}
 .ico:active,.ico.apretado{transform:scale(.88);background:#fff;color:#000}
 @media (prefers-reduced-motion:reduce){.fondo img,.pajaro{animation:none}}
+
+/* Merch: título / foto en blanco / botonera ‹ | › */
+.merch{width:100%;display:flex;flex-direction:column;gap:10px}
+.merch h2{margin:0;align-self:flex-start;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.item{border:2px solid #fff;border-radius:18px;background:#000;overflow:hidden;display:grid;grid-template-rows:1fr auto auto}
+.pie{grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:2px solid #fff;padding:9px 12px}
+.titulo{font-size:12px;font-weight:700;line-height:1.25}
+a.titulo:hover{text-decoration:underline}
+.titulo::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF5A3C;margin-right:7px;vertical-align:1px}
+.cuenta{font-size:11px;color:#a3a3a3}
+.foto{grid-row:2;background:#fff}
+.pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pista::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;height:104px;display:block}
+.slide img{width:100%;height:100%;object-fit:contain;display:block}
+.botonera{grid-row:3;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #fff}
+.flecha{height:32px;border:0;padding:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .12s,color .12s}
+.ant{border-right:2px solid #fff}
+.flecha:hover{background:#222}
+.flecha:active{background:#fff;color:#000}
