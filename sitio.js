@@ -16,6 +16,9 @@ const FECHAS = [
   }).join('');
 })();
 
+// Pantallas chicas: si no entra todo sin scroll, se ocultan Instagram y YouTube y se ajustan los márgenes.
+if (document.documentElement.scrollHeight > innerHeight) document.body.classList.add('compacta');
+
 // Carrusel de merch: flechas, swipe nativo y vuelta al principio.
 document.querySelectorAll('[data-carrusel]').forEach(c => {
   const p = c.querySelector('.pista'), n = p.children.length, cuenta = c.querySelector('.cuenta');

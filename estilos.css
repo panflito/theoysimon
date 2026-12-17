@@ -59,3 +59,7 @@ a.titulo:hover{text-decoration:underline}
 .ant{border-right:2px solid #fff}
 .flecha:hover{background:#222}
 .flecha:active{background:#fff;color:#000}
+
+/* Pantallas chicas (lo activa sitio.js) */
+.compacta .redes{display:none}
+.compacta .contenido{padding-block:24px;gap:22px}
