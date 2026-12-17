@@ -16,6 +16,19 @@ const FECHAS = [
   }).join('');
 })();
 
+// Pantallas chicas: si no entra todo sin scroll, se ocultan Instagram y YouTube y se ajustan los márgenes.
+if (document.documentElement.scrollHeight > innerHeight) document.body.classList.add('compacta');
+
+// Carrusel de merch: flechas, swipe nativo y vuelta al principio.
+document.querySelectorAll('[data-carrusel]').forEach(c => {
+  const p = c.querySelector('.pista'), n = p.children.length, cuenta = c.querySelector('.cuenta');
+  const actual = () => Math.round(p.scrollLeft / p.clientWidth);
+  const ir = d => p.scrollTo({ left: ((actual() + d + n) % n) * p.clientWidth, behavior: 'smooth' });
+  c.querySelector('.ant').addEventListener('click', () => ir(-1));
+  c.querySelector('.sig').addEventListener('click', () => ir(1));
+  if (cuenta) p.addEventListener('scroll', () => { cuenta.textContent = `${actual() + 1}/${n}`; });
+});
+
 // Fondo: personajes al azar, sin tapar el logo y sin amontonarse.
 (function fondo() {
   const P = [ // [archivo, ancho/alto, alto base en px]
@@ -25,9 +38,11 @@ const FECHAS = [
   const caja = document.querySelector('.fondo');
   const W = caja.clientWidth, H = caja.clientHeight;
   const l = document.getElementById('logo').getBoundingClientRect(), m = 18;
-  const prohibido = { x: l.left - m, y: l.top - m, w: l.width + 2 * m, h: l.height + 2 * m };
+  const caja_ = e => ({ x: e.left - m, y: e.top - m, w: e.width + 2 * m, h: e.height + 2 * m });
+  // Nada detrás del logo ni del título MERCH.
+  const prohibidos = [l, document.getElementById('t-merch').getBoundingClientRect()].map(caja_);
   // Los recuadros y botones tapan lo que tengan atrás: no poner personajes cuyo centro quede debajo (se desperdiciarían).
-  const tapas = [...document.querySelectorAll('.fechas, .musica, .redes')].map(e => e.getBoundingClientRect());
+  const tapas = [...document.querySelectorAll('.fechas, .merch .item, .musica, .redes')].map(e => e.getBoundingClientRect());
   const tapado = c => tapas.some(t => c.x + c.w / 2 > t.left && c.x + c.w / 2 < t.right && c.y + c.h / 2 > t.top && c.y + c.h / 2 < t.bottom);
   const cruce = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
   const r = (a, b) => a + Math.random() * (b - a);
@@ -42,7 +57,7 @@ const FECHAS = [
     const g = grupos[i % grupos.length];
     const c = { x: cerca(g.x, 220) - w / 2, y: cerca(g.y, 220) - h / 2, w, h };
     if (c.x < -w * .3 || c.x > W - w * .7 || c.y < -h * .2 || c.y > H - h * .6) continue;
-    if (cruce(c, prohibido) > 0 || tapado(c)) continue;
+    if (prohibidos.some(z => cruce(c, z) > 0) || tapado(c)) continue;
     if (puestos.some(p => cruce(c, p) > .22 * Math.min(c.w * c.h, p.w * p.h))) continue;
     puestos.push(c); k++;
     const img = new Image();
